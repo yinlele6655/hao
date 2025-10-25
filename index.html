@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI学习平台 - 登录/注册</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    </style>
+</head>
+<body>
+    <!-- 导航菜单 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI学习平台</span>
+            </div>
+            <div class="menu-items">
+                <a href="#" class="menu-item">首页</a>
+                <a href="#" class="menu-item">课程</a>
+                <a href="#" class="menu-item">社区</a>
+                <a href="#" class="menu-item">资源</a>
+                <a href="#" class="menu-item">论坛</a>
+                <a href="#" class="menu-item">关于我们</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="form-container">
+            <!-- 登录表单 -->
+            <div class="form login-form">
+                <h2>欢迎回来</h2>
+                <p>登录您的AI学习平台账号</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <div class="input-field">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="邮箱地址" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="密码" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#">忘记密码？</a>
+                        </div>
+                        <button type="submit" class="btn">登录</button>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    <p>还没有账号？ <a href="#" class="toggle-register">立即注册</a></p>
+                </div>
+            </div>
+            
+            <!-- 注册表单 -->
+            <div class="form register-form">
+                <h2>创建账号</h2>
+                <p>加入AI学习平台，开启您的AI之旅</p>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <div class="input-field">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="用户名" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="邮箱地址 (选填)" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-mobile-alt"></i>
+                            <input type="tel" name="phone" placeholder="手机号 (选填)" pattern="[0-9]{11}">
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="设置密码" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="确认密码" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="terms">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">我已阅读并同意 <a href="#">服务条款</a> 和 <a href="#">隐私政策</a></label>
+                        </div>
+                        <button type="submit" class="btn">注册</button>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    <p>已有账号？ <a href="#" class="toggle-login">返回登录</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 侧边信息 -->
+        <div class="side-info">
+            <div class="info-content">
+                    <h3>AI学习平台</h3>
+                    <p>为人工智能专业学生打造的学习社区，在这里您可以获取最新的AI知识、参与项目实践、与志同道合的伙伴交流。</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>专业课程</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>项目实践</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>社区交流</span>
+                        </div>
+                    </div>
+                    <p>立即开始您的AI学习之旅。</p>
+                    <div class="quick-access">
+                        <h3>快捷访问</h3>
+                        <div class="access-buttons">
+                            <button type="button" onclick="navigateToContent('bilibili')" class="btn access-btn">
+                                <i class="fas fa-play-circle"></i> 哔哩哔哩
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    
+    <!-- 成功提示弹窗 -->
+    <div class="popup" id="successPopup">
+        <div class="popup-content">
+            <div class="popup-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>操作成功</h3>
+            <p id="successMessage"></p>
+            <button class="popup-btn" onclick="closePopup()">确定</button>
+        </div>
+    </div>
+    
+    <!-- 错误提示弹窗 -->
+    <div class="popup" id="errorPopup">
+        <div class="popup-content">
+            <div class="popup-icon error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3>操作失败</h3>
+            <p id="errorMessage"></p>
+            <button class="popup-btn" onclick="closePopup()">确定</button>
+        </div>
+    </div>
+    
+    <!-- 信息提示弹窗 -->
+    <div class="popup" id="infoPopup">
+        <div class="popup-content">
+            <div class="popup-icon info">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <h3>提示信息</h3>
+            <p id="infoMessage"></p>
+            <button class="popup-btn" onclick="closePopup()">确定</button>
+        </div>
+    </div>
+    
+    <!-- 内容显示容器 -->
+    <div id="contentContainer" class="content-container" style="display: none;">
+        <div class="content-header">
+            <button id="backToAuth" onclick="backToAuth()" class="back-button">
+                <i class="fas fa-arrow-left"></i> 返回
+            </button>
+            <h1>AI学习资源中心</h1>
+        </div>
+        <div class="content-iframe-container">
+            <iframe id="contentIframe" class="content-iframe" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
